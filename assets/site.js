@@ -101,6 +101,7 @@ const visitDateFormat = new Intl.DateTimeFormat('ru-RU', {
 
 const minutesPerDay = 24 * 60;
 const overnightHint = 'Время после полуночи относится к следующему календарному дню.';
+// Closing hours can extend into the next calendar day.
 const openingHours = [
   [13, 25], null, null, [18, 25], [18, 25], [18, 28], [18, 28],
 ];
@@ -183,7 +184,7 @@ bookingForm.addEventListener('submit', (event) => {
   const visitDate = bookingDate.valueAsDate;
   if (minutes >= minutesPerDay) visitDate.setUTCDate(visitDate.getUTCDate() + 1);
   const guests = bookingGuests.selectedOptions[0].textContent;
-  bookingResult.textContent = `Пример визита: ${visitDateFormat.format(visitDate)}, ${formatTime(minutes)} МСК, ${guests}. Для бронирования `;
+  bookingResult.textContent = `Вы выбрали ${visitDateFormat.format(visitDate)} в ${formatTime(minutes)} МСК, ${guests}. Для бронирования `;
 
   const call = document.createElement('a');
   call.className = 'text-link';

@@ -247,7 +247,7 @@ button, select { cursor: pointer; }
 .hero h1 {
   width: fit-content;
   margin: 17px 0 23px -.052em;
-  font-size: min(10.95vw, 160px);
+  font-size: min(11.25vw, 160px);
   font-weight: 600;
   line-height: .96;
   letter-spacing: -.077em;
